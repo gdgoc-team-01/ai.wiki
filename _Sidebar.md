@@ -23,7 +23,6 @@
 - [기술 의사결정 기록](https://github.com/gdgoc-team-01/ai/wiki/의사결정-기록)
 - **AI 시스템 설계 및 구현**
   - [AI 매칭 시스템 아키텍처 및 동작 흐름](https://github.com/gdgoc-team-01/ai/wiki/AI-매칭-시스템-아키텍처-및-동작-흐름)
-  - [이미지 민감정보 탐지 및 마스킹](https://github.com/gdgoc-team-01/ai/wiki/이미지-민감정보-탐지-및-마스킹)
 - **AI 실험**
   - [매칭 Baseline 선정 실험](https://github.com/gdgoc-team-01/ai/wiki/매칭-Baseline-모델-선정)
   - [임베딩·시간·위치 가중치 HPO 실험](https://github.com/gdgoc-team-01/ai/wiki/임베딩·시간·위치-가중치-HPO-실험)
@@ -35,3 +34,9 @@
 - [회의록](https://github.com/gdgoc-team-01/ai/wiki/회의록)
 - [학습 및 AI 활용 기록](https://github.com/gdgoc-team-01/ai/wiki/학습-및-AI-활용-기록)
 - [개인·팀 회고](https://github.com/gdgoc-team-01/ai/wiki/개인·팀-회고)
+
+---
+
+### 5. 프로젝트 성과 및 차별점
+
+- [프로젝트 핵심 가치 및 차별점](https://github.com/gdgoc-team-01/ai/wiki/프로젝트-핵심-가치-및-차별점)
