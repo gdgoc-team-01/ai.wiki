@@ -24,6 +24,9 @@
 
 - [문제 해결 기록](https://github.com/gdgoc-team-01/ai/wiki/문제-해결-기록)
 - [기술 의사결정 기록 · ADR](https://github.com/gdgoc-team-01/ai/wiki/의사결정-기록)
+- AI 실험
+  - [매칭 Baseline 선정 실험](https://github.com/gdgoc-team-01/ai/wiki/매칭-Baseline-모델-선정)
+  - [임베딩·시간·위치 가중치 HPO 실험](https://github.com/gdgoc-team-01/ai/wiki/임베딩·시간·위치-가중치-HPO-실험)
 - [테스트 및 사용자 피드백](https://github.com/gdgoc-team-01/ai/wiki/테스트-및-사용자-피드백)
 
 ---
