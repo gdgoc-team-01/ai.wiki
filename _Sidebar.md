@@ -21,7 +21,7 @@
 ### 3. 개발과 검증
 
 - [문제 해결 기록](https://github.com/gdgoc-team-01/ai/wiki/문제-해결-기록)
-- [기술 의사결정 기록 · ADR](https://github.com/gdgoc-team-01/ai/wiki/기술-의사결정-기록-·-ADR)
+- [기술 의사결정 기록](https://github.com/gdgoc-team-01/ai/wiki/의사결정-기록)
 - [테스트 및 사용자 피드백](https://github.com/gdgoc-team-01/ai/wiki/테스트-및-사용자-피드백)
 
 ---
