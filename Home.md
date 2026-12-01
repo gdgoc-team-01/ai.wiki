@@ -29,13 +29,14 @@
 - **AI 실험**
   - [매칭 Baseline 선정 실험](https://github.com/gdgoc-team-01/ai/wiki/매칭-Baseline-모델-선정)
   - [임베딩·시간·위치 가중치 HPO 실험](https://github.com/gdgoc-team-01/ai/wiki/임베딩·시간·위치-가중치-HPO-실험)
+  - [민감정보 마스킹 OCR 비교 실험](https://github.com/gdgoc-team-01/ai/wiki/민감정보-마스킹-OCR-비교-실험)
 
 ---
 
 ### 4. 활동과 회고
 
 - [회의록](https://github.com/gdgoc-team-01/ai/wiki/회의록)
-- [회고](https://github.com/gdgoc-team-01/ai/wiki/개인·팀-회고)
+- [회고](https://github.com/gdgoc-team-01/ai/wiki/회고)
 
 ---
 
