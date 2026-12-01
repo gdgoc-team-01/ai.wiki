@@ -1,28 +1,113 @@
-현재 `시스템 아키텍처 · API 명세 · ERD` Wiki 페이지를 좀 더 간결하고 발표 자료에 활용하기 좋은 형태로 수정해줘.
+# 📍 시스템 아키텍처 · API 명세 · ERD
 
-**페이지 구성 변경**
+## 1. 🏗️ 전체 시스템 아키텍처
 
-1. 전체 시스템 아키텍처
-2. 기술 스택
-3. API 명세
-4. ERD
+호반우레이더는 Frontend, Backend, AI Server를 분리하여 구성하며, 각 서버는 API를 통해 연동됩니다.
 
-**세부 수정 사항**
+```mermaid
+flowchart TD
+    U["User"]
+    FE["Frontend<br/>React Native · Expo"]
+    PX["Caddy<br/>Reverse Proxy"]
+    BE["Backend<br/>Spring Boot"]
+    AI["AI Server<br/>FastAPI"]
+    DB[("PostgreSQL + pgvector")]
+    O["Google OAuth2"]
+    G["Gemini API"]
 
-- 기존 전체 서비스 User Flow 내용은 `서비스 기획 및 사용자 시나리오` 페이지로 옮겨줘. Figma Wireflow 원본 링크도 함께 이동해줘.
-- 전체 시스템 아키텍처 다이어그램은 유지하되, 각 구성 요소의 역할이 잘 드러나도록 디자인과 가독성을 개선해줘.
-- 기술 스택은 Part / Tech Stack / 활용 목적 형태의 표로 정리해줘.
-- Frontend, Backend, AI 서버의 세부 연동 구조 및 Sequence Diagram은 제거해줘.
-- 기존 API 명세 링크는 그대로 유지해줘.
-- ERD는 나중에 직접 추가할 예정이므로 제목만 남기고 비워줘.
+    U --> FE
+    FE -->|"REST API · SSE"| PX
+    PX -->|"HTTP"| BE
+    BE -->|"사용자 인증"| O
+    BE -->|"JPA · 데이터 관리"| DB
+    BE -->|"REST API"| AI
+    AI -->|"SQL · 벡터 검색"| DB
+    AI -->|"카테고리 분류"| G
 
-**문서 작성 스타일**
+    classDef frontend fill:#e0edff,stroke:#527bb9,color:#17365d
+    classDef backend fill:#e1f2e9,stroke:#529576,color:#214e3c
+    classDef ai fill:#eee8fa,stroke:#9077ba,color:#402b66
+    classDef database fill:#fff1dc,stroke:#bd8b42,color:#79551e
+    classDef external fill:#f1f5f9,stroke:#94a3b8,color:#334155
 
-- 코드 분석 보고서가 아니라 프로젝트의 최종 설계 및 기술 구성을 소개하는 문서로 작성해줘.
-- '코드에서 확인한 동작', '현재 코드와의 접점', '확인한 브랜치', '현재까지 구현된 것' 등 코드 분석 과정에 대한 설명은 본문에서 모두 제거해줘.
-- 커밋 해시, 개별 소스코드 링크, 코드 검토 과정에 관한 설명은 제거해줘.
-- 확인되지 않은 연동이나 기술은 구현 완료된 사실처럼 표현하지 말고, 필요한 경우 전체 구성도를 설계 기준으로 작성해줘.
-- 구현 상태와 관련된 문제점은 Wiki 본문에 작성하지 말고 작업 완료 후 별도로 나에게 알려줘.
-- 긴 줄글보다 다이어그램, 표, 간결한 설명 위주로 구성해줘.
-- 기존 Wiki의 디자인 스타일을 유지해줘.
-- commit 및 push는 진행하지 말아줘.
+    class FE frontend
+    class BE backend
+    class AI ai
+    class DB database
+    class PX,O,G external
+```
+
+### 주요 구성 요소 및 역할
+
+| 구성 요소 | 주요 역할 |
+| :--- | :--- |
+| **Frontend** | 캠퍼스 지도, 게시글 조회 및 작성, AI 매칭 결과, 채팅 및 알림 UI |
+| **Backend** | 사용자 인증, 게시글 관리, 채팅 및 알림, AI 서버 연동 |
+| **AI Server** | 멀티모달 임베딩 생성, 시공간 기반 매칭, 카테고리 분류, 민감정보 마스킹 |
+| **PostgreSQL + pgvector** | 서비스 데이터 및 임베딩 저장, 벡터 유사도 검색 |
+| **Caddy** | 외부 요청을 Backend로 전달하는 Reverse Proxy |
+| **Google OAuth2** | 사용자 인증 |
+| **Gemini API** | 이미지·텍스트 기반 물품 카테고리 분류 |
+
+### 배포 및 운영 구조
+
+- **Docker / Docker Compose** — 컨테이너 기반 서버 실행 및 관리
+- **GitHub Actions** — 자동화된 이미지 빌드 및 배포
+- **GHCR** — Docker 이미지 저장 및 관리
+- **Caddy** — 외부 요청 프록시
+
+> AI 서버의 세부적인 매칭 알고리즘 및 처리 흐름은 [AI 매칭 시스템 아키텍처 및 동작 흐름](https://github.com/gdgoc-team-01/ai/wiki/AI-매칭-시스템-아키텍처-및-동작-흐름)을 참고해 주세요.
+
+---
+
+## 2. 🧰 기술 스택
+
+| Part | Tech Stack | 활용 목적 |
+| :--- | :--- | :--- |
+| **Frontend** | React Native, Expo, TypeScript | 모바일 애플리케이션 개발 |
+| | Expo Router | 화면 전환 및 내비게이션 |
+| | Zustand | 클라이언트 상태 관리 |
+| | TanStack Query, Axios | 서버 상태 관리 및 API 연동 |
+| **Backend** | Java 21, Spring Boot | 서버 및 비즈니스 로직 구현 |
+| | Spring MVC | REST API 구현 |
+| | Spring Security, OAuth2/OIDC | 사용자 인증 |
+| | Spring Data JPA | 데이터베이스 연동 및 데이터 관리 |
+| | SSE | 실시간 채팅 메시지 전달 |
+| **AI** | Python, FastAPI, Uvicorn | AI 서버 및 API 구현 |
+| | PyTorch, Hugging Face Transformers | AI 모델 로딩 및 추론 |
+| | SigLIP2 Base 224 | 이미지·텍스트 멀티모달 임베딩 |
+| | Gemini API | 물품 카테고리 분류 |
+| | OpenCV, RapidOCR, YuNet, ONNX Runtime | 이미지 민감정보 탐지 및 마스킹 |
+| **Database** | PostgreSQL | 서비스 데이터 관리 |
+| | pgvector | 벡터 임베딩 저장 및 유사도 검색 |
+| **Infrastructure** | Docker, Docker Compose | 컨테이너 기반 서버 운영 |
+| | Caddy | Reverse Proxy |
+| | GitHub Actions, GHCR | 빌드 및 배포 자동화 |
+| **Design** | Figma, FigJam | UI/UX 디자인 및 Wireflow 설계 |
+| **Collaboration** | Git, GitHub | 버전 관리 및 협업 |
+| | GitHub Wiki, Notion | 프로젝트 문서화 및 API 명세 관리 |
+
+### GitHub Repository
+
+| Part | Repository |
+| :--- | :--- |
+| Frontend | [gdgoc-team-01/frontend](https://github.com/gdgoc-team-01/frontend) |
+| Backend | [gdgoc-team-01/backend](https://github.com/gdgoc-team-01/backend) |
+| AI | [gdgoc-team-01/ai](https://github.com/gdgoc-team-01/ai) |
+
+---
+
+## 3. 📑 API 명세
+
+### Frontend · Backend
+
+- [FE API 명세서](https://app.notion.com/p/API-41c3df0b367f808fb41ce5204a9e5816?source=copy_link)
+
+### Backend · AI
+
+- [AI API 명세서](https://app.notion.com/p/AI-API-41c3df0b367f80b2a7d8e970e124a506?source=copy_link)
+
+---
+
+## 4. 🗄️ ERD
+
