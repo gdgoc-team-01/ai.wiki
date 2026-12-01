@@ -6,6 +6,9 @@
 
 ### API 명세
 
+#### FE
+- [FE API 명세서](https://app.notion.com/p/API-41c3df0b367f808fb41ce5204a9e5816?source=copy_link)
+
 #### AI
 - [AI API 명세서](https://app.notion.com/p/AI-API-41c3df0b367f80b2a7d8e970e124a506?source=copy_link)
 

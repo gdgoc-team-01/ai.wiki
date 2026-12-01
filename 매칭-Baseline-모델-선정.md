@@ -1,11 +1,5 @@
-## 📍 매칭 Baseline 선정 실험
-
-## 📍 매칭 Baseline 선정 실험
 
 > 한국어 분실물 설명과 실제 물품 사진 간의 Cross-Modal Retrieval 성능을 비교하고, 검색 성능과 추론 효율성을 종합적으로 고려하여 서비스에 적합한 Baseline 모델을 선정한다.
-
-> 🏁 **Baseline 모델 선정 · SigLIP2 Base 224**  
-> 테스트 320건 Recall@20 **87.8%** · CPU 텍스트 임베딩 중앙값 **55.7ms**
 
 ---
 
@@ -201,6 +195,13 @@ Development 데이터셋은 쿼리 유형별 40개로 표본 수가 제한적이
 | Bingsu CLIP | A | 12.5% | 22.5% | 65.0% | 0.201 |
 | Bingsu CLIP | B | 45.0% | 57.5% | 77.5% | 0.519 |
 
+<p align="center">
+  <img src="images/baseline/dev-recall-at-5.png" width="85%">
+</p>
+<p align="center">
+  <em>Figure 1. Development 데이터셋의 모델별 Recall@5 비교</em>
+</p>
+
 ### 4-2. 모델별 성능 분석
 
 #### SigLIP2 Base 224
@@ -267,6 +268,13 @@ SigLIP2 Base 224를 기준으로 비교 모델과의 Recall@5 차이에 대한 9
 | Bingsu CLIP | T4 GPU | 7.8ms | 약 0.60GiB |
 | Bingsu CLIP | CPU | 17.5ms | - |
 
+<p align="center">
+  <img src="images/baseline/test-recall-at-k.png" width="85%">
+</p>
+<p align="center">
+  <em>Figure 3. SigLIP2 Base 224의 Test 검색 성능</em>
+</p>
+
 우리 서비스는 GPU 서버가 아닌 CPU 기반 서버에서의 배포를 고려하고 있으므로, 검색 성능뿐만 아니라 모델의 추론 시간 및 메모리 사용량 역시 중요한 선정 기준이다.
 
 SigLIP2 Base 224는 비교적 낮은 자원 사용량과 짧은 임베딩 생성 시간을 기록하였다.
@@ -326,6 +334,13 @@ Development 실험을 통해 선정한 SigLIP2 Base 224를 대상으로 모델 �
 | Recall@10 | 61.3% | 86.9% | 74.1% |
 | **Recall@20** | **80.0%** | **95.6%** | **87.8%** |
 | MRR | 0.303 | 0.611 | 0.457 |
+
+<p align="center">
+  <img src="images/baseline/test-recall-at-k.png" width="85%">
+</p>
+<p align="center">
+  <em>Figure 3. SigLIP2 Base 224의 Test 검색 성능</em>
+</p>
 
 #### 주요 결과
 
