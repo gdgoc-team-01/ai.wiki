@@ -6,9 +6,8 @@
 
 ### API 명세
 
-| 메서드 | 경로 | 요청 | 응답 | 오류 |
-| :--- | :--- | :--- | :--- | :--- |
-|   |   |   |   |   |
+#### AI
+[AI API 명세서](https://app.notion.com/p/AI-API-41c3df0b367f80b2a7d8e970e124a506?source=copy_link)
 
 ### ERD
 
