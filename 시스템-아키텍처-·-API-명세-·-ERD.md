@@ -72,7 +72,6 @@ flowchart TD
 | | Spring MVC | REST API 구현 |
 | | Spring Security, OAuth2/OIDC | 사용자 인증 |
 | | Spring Data JPA | 데이터베이스 연동 및 데이터 관리 |
-| | SSE | 실시간 채팅 메시지 전달 |
 | **AI** | Python, FastAPI, Uvicorn | AI 서버 및 API 구현 |
 | | PyTorch, Hugging Face Transformers | AI 모델 로딩 및 추론 |
 | | SigLIP2 Base 224 | 이미지·텍스트 멀티모달 임베딩 |
