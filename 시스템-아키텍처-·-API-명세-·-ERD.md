@@ -16,7 +16,7 @@ flowchart TD
     G["Gemini API"]
 
     U --> FE
-    FE -->|"REST API · SSE"| PX
+    FE -->|"REST API"| PX
     PX -->|"HTTP"| BE
     BE -->|"사용자 인증"| O
     BE -->|"JPA · 데이터 관리"| DB
