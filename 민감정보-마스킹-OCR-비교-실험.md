@@ -155,7 +155,21 @@
 
 > 최종 18/18은 결과 이미지를 육안으로 확인한 기준이다.
 
-### 6-3. 서비스 반영
+### 6-3. 마스킹 결과 예시
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/gdgoc-team-01/ai/images/masking/card-brand-kept.jpg" width="38%" alt="카드 영역을 통째로 모자이크하고 카드사 글자만 남긴 결과">
+  &nbsp;
+  <img src="https://raw.githubusercontent.com/wiki/gdgoc-team-01/ai/images/masking/wallet-card-masked.jpg" width="30%" alt="지갑 밖으로 튀어나온 카드만 가리고 지갑은 그대로 둔 결과">
+</p>
+
+- 카드번호·이름 등 개인정보가 있는 카드는 **카드 영역을 통째로** 가림
+- 카드사·브랜드 글자와 지갑 로고는 남김 → 주인이 자기 물건임을 알아보는 단서
+- 개인정보가 없는 부분까지 가려지는 과잉 마스킹이 생길 수 있으나, 개인정보를 놓치는 것보다 낫다고 판단
+
+> 경찰청 습득물 사진에 마스킹을 적용한 결과 이미지이며, 원본 사진은 게시하지 않는다.
+
+### 6-4. 서비스 반영
 
 - AI 서버 `POST /ai/mask` API로 구현 ([마스킹 구현](https://github.com/gdgoc-team-01/ai/blob/main/app/masking/pipeline.py))
 - 백엔드는 습득글 등록·수정 시 사진을 마스킹한 결과만 저장하고 원본은 보관하지 않음
